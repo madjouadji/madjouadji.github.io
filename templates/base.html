@@ -25,7 +25,7 @@
   <meta property="og:url" content="{{ url_page }}">
   {% if portrait_disponible %}<meta property="og:image" content="{{ url_site }}/assets/portrait.jpg?v={{ version }}">
   <meta name="twitter:card" content="summary">{% endif %}
-  <script type="application/ld+json">{{ {
+  <script type="application/ld+json">{{ dict({
     "@context": "https://schema.org",
     "@type": "Person",
     "name": nom,
@@ -35,10 +35,9 @@
     "affiliation": {"@type": "CollegeOrUniversity", "name": "Université de Sherbrooke"},
     "email": "mailto:" ~ email,
     "url": url_accueil,
-    "image": url_site ~ "/assets/portrait.jpg?v=" ~ version,
     "knowsAbout": ui.knows,
     "inLanguage": ui.html_lang
-  } | tojson }}</script>
+  }, **({"image": url_site ~ "/assets/portrait.jpg?v=" ~ version} if portrait_disponible else {})) | tojson }}</script>
   <link rel="icon" href="{{ pre }}assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

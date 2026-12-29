@@ -23,7 +23,7 @@ et le bouton **FR | EN** du menu passe d'une langue à l'autre.
   affiche un avertissement `⚠ Traduction anglaise manquante`.
 - **Textes de l'interface** (menu, titres de page, boutons, descriptions pour Google) : `interface.py`.
 - **Mise en page** : `templates/` (un gabarit par page, commun aux deux langues) et `ressources/styles.css`.
-- **Photo** : `ressources/assets/portrait.jpg`.
+- **Photo** (facultative) : `ressources/assets/portrait.jpg`. Sans ce fichier, le site s'affiche sans photo.
 
 ## Voir le site en local
 
